@@ -1,4 +1,8 @@
 import svcAgendamento from '../services/service.agendamento.js'
+import svcPaciente from '../services/service.paciente.js'
+import svcProfissional from '../services/service.profissional.js'
+import svcServico from '../services/service.servico.js'
+
 
 const indexAgendamentos = async (req, res) => {
 
@@ -13,8 +17,13 @@ const indexAgendamentos = async (req, res) => {
 
 }
 
-const adicionarAgendamento = (req, res) => {
-    res.send("index dos agendamentos")
+const adicionarAgendamento = async (req, res) => {
+    try {
+        const { paciente, profissional, servico, data_exec } = req.body
+    } catch (erro) {
+        res.status(500).send(erro)
+    }
+
 }
 
 

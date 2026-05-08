@@ -8,4 +8,6 @@ route.post('/', servicoController.adicionarServico)
 
 route.get('/:id', servicoController.getServicoById)
 
+route.delete('/:id', servicoController.detelarServico)
+
 export default route

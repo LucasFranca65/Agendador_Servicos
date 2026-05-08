@@ -53,5 +53,16 @@ const getServicoById = async (req, res) => {
     }
 }
 
+const detelarServico = async (req, res) => {
+    try {
+        await svcServico.deleteById(req.params.id)
+        res.status(200).send({ message: "Serviço excluido com sucesso!" })
+    } catch (erro) {
+        res.status(500).send(erro)
+    }
 
-export default { indexServico, adicionarServico, getServicoById }
+
+}
+
+
+export default { indexServico, adicionarServico, getServicoById, detelarServico }
