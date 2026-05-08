@@ -1,7 +1,7 @@
 import ProfissionalModel from '../model/model.profissional.js'
 
 const findAll = () => {
-    return ProfissionalModel.find()
+    return ProfissionalModel.findAll()
 }
 
 const create = (body) => {
@@ -9,11 +9,15 @@ const create = (body) => {
 }
 
 const findById = (id) => {
-    return ProfissionalModel.findById(id)
+    return ProfissionalModel.findByPk(id)
 }
 
 const deleteById = (id) => {
-    return ProfissionalModel.deleteOne({ _id: id })
+    return ProfissionalModel.destroy({
+        where: {
+            profissional_id: id
+        }
+    })
 }
 
 const count = () => {

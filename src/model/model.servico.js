@@ -1,4 +1,4 @@
-import { Sequelize } from "sequelize";
+import { DataTypes, Sequelize } from "sequelize";
 import { connection } from '../database/db.js';
 
 const Servico = connection.define('servico', {
@@ -18,15 +18,15 @@ const Servico = connection.define('servico', {
         unique: true,
         allowNull: false,
     },
-    telefone: {
-        type: Sequelize.INTEGER,
+    valor: {
+        type: DataTypes.FLOAT(7, 2),
         unique: true,
         allowNull: false,
     }
 });
 
 Servico.sync({ force: false }).then(() => {
-    console.log("Tabela Serviço Criada com Sucesso!")
+    console.log("Tabela Serviço Ok!")
 });
 
 export default Servico;

@@ -1,7 +1,7 @@
 import AgendamentoModel from '../model/model.agendamento.js'
 
 const findAll = () => {
-    return AgendamentoModel.find()
+    return AgendamentoModel.findAll()
 }
 
 const create = (body) => {

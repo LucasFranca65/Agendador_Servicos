@@ -19,14 +19,14 @@ const Profissional = connection.define('profissional', {
         allowNull: false,
     },
     telefone: {
-        type: Sequelize.INTEGER,
+        type: Sequelize.STRING,
         unique: true,
         allowNull: false,
     }
 });
 
 Profissional.sync({ force: false }).then(() => {
-    console.log("Tabela Profissional Criada com Sucesso!")
+    console.log("Tabela Profissional OK!")
 });
 
 export default Profissional;

@@ -5,7 +5,8 @@
   "main": "agendador.index.js",
   "type": "module",
   "scripts": {
-    "dev": "nodemon agendador.index.js"
+    "dev": "nodemon agendador.index.js",
+    "start": "node agendador.index.js"
   },
   "author": "Lucas França",
   "license": "ISC",

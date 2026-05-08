@@ -1,7 +1,7 @@
 import PacienteModel from '../model/model.paciente.js'
 
 const findAll = () => {
-    return PacienteModel.find()
+    return PacienteModel.findAll()
 }
 
 const create = (body) => {
@@ -9,11 +9,15 @@ const create = (body) => {
 }
 
 const findById = (id) => {
-    return PacienteModel.findById(id)
+    return PacienteModel.findByPk(id)
 }
 
 const deleteById = (id) => {
-    return PacienteModel.deleteOne({ _id: id })
+    return PacienteModel.destroy({
+        where: {
+            paciente_id: parseInt(id)
+        }
+    })
 }
 
 const count = () => {

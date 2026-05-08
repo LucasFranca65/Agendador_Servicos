@@ -27,11 +27,16 @@ const Agendamento = connection.define('agendamento', {
     data_hora_execucao: {
         type: Sequelize.DATE
 
+    },
+    status: {
+        type: Sequelize.INTEGER,
+        defaultValue: "Agendado",
+        allowNull: false,
     }
 });
 
 Agendamento.sync({ force: false }).then(() => {
-
+    console.log("Tabela Agendamento OK!")
 });
 
 export default Agendamento;

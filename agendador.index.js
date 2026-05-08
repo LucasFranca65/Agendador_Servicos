@@ -5,6 +5,7 @@ import { connection, connectDB } from './src/database/db.js'
 import routeAgendamento from './src/routes/route.agemdamento.js'
 import routePaciente from './src/routes/route.paciente.js'
 import routeProfissional from './src/routes/route.profissional.js'
+import routeServico from './src/routes/route.servico.js'
 
 
 dotenv.config()
@@ -17,6 +18,7 @@ app.use(express.json())
 app.use('/agendamentos', routeAgendamento)
 app.use('/pacientes', routePaciente)
 app.use('/profissionais', routeProfissional)
+app.use('/servicos', routeServico)
 
 
 app.get('/', (req, res) => {

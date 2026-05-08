@@ -6,6 +6,8 @@ route.get('/', profissinalController.indexProfissional)
 
 route.post('/', profissinalController.adicionarProfissional)
 
-route.delete('/', profissinalController.excluirProfissional)
+route.get('/:id', profissinalController.getProfissionalById)
+
+route.delete('/:id', profissinalController.excluirProfissional)
 
 export default route;

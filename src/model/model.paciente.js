@@ -1,4 +1,4 @@
-import { Sequelize } from "sequelize";
+import { DataTypes, Sequelize } from "sequelize";
 import { connection } from "../database/db.js";
 
 const Paciente = connection.define('paciente', {
@@ -14,12 +14,12 @@ const Paciente = connection.define('paciente', {
     allowNull: false
   },
   paciente_cpf: {
-    type: Sequelize.INTEGER,
+    type: Sequelize.STRING,
     unique: true,
     allowNull: false,
   },
   telefone: {
-    type: Sequelize.INTEGER,
+    type: Sequelize.STRING,
     unique: true,
     allowNull: false,
   },
@@ -31,7 +31,7 @@ const Paciente = connection.define('paciente', {
 });
 
 Paciente.sync({ force: false }).then(() => {
-  console.log("Tabela Paciente Criada com Sucesso!")
+  console.log("Tabela Paciente OK!")
 });
 
 export default Paciente;
