@@ -1,6 +1,13 @@
 import express from 'express'
 import dotenv from 'dotenv'
-import { connection, connectDB } from './src/database/db.js'
+import { connectDB } from './src/database/db.js'
+import handlebars from 'express-handlebars'
+import bodyParser from 'body-parser'
+import path from 'path'
+import { fileURLToPath } from 'url'
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
 
 import routeAgendamento from './src/routes/route.agemdamento.js'
 import routePaciente from './src/routes/route.paciente.js'
@@ -20,9 +27,24 @@ app.use('/pacientes', routePaciente)
 app.use('/profissionais', routeProfissional)
 app.use('/servicos', routeServico)
 
+//BodyParser
+app.use(bodyParser.urlencoded({ extended: true }))
+app.use(bodyParser.json())
+//Handlebars      
+app.engine('handlebars', handlebars.engine({
+    defaultLayout: 'main', runtimeOptions: {
+        allowProtoPropertiesByDefault: true,
+        allowProtoMethodsByDefault: true,
+    }
+}))
+app.set('view engine', 'handlebars')
+
+//Public Arquivos estaticos
+app.use(express.static(path.join(__dirname, 'public')))
+
 
 app.get('/', (req, res) => {
-    res.send("Homepage")
+    res.render('homepage')
 })
 
 app.listen(port, (err) => {
